@@ -168,3 +168,16 @@ License to be determined.
 ---
 
 **TenantOS – One Platform. Multiple Tenants. Securely Isolated.**
+
+## TenantOS - Multi-Tenant SaaS Platform
+
+TenantOS is a multi-tenant software platform designed to help organizations manage their data and operations in a structured environment.
+
+### Key Features
+- Separate workspaces for different tenants.
+- Organized tenant data management.
+- Scalable architecture.
+- Centralized application management.
+
+### Development
+This project is developed collaboratively using Git and GitHub.
