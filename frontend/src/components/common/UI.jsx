@@ -1,4 +1,6 @@
+import { reducedMotionReset } from "../../styles/animations.js";
 import styled from "styled-components";
+
 
 export const Card = styled.div`
   background: ${({ theme }) => theme.surface};
@@ -6,6 +8,8 @@ export const Card = styled.div`
   border-radius: ${({ theme }) => theme.radius};
   padding: ${({ $padding }) => $padding || "1.5rem"};
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  ${reducedMotionReset}
 `;
 
 export const Button = styled.button`
@@ -18,7 +22,8 @@ export const Button = styled.button`
   font-size: ${({ $size }) => ($size === "sm" ? "0.85rem" : "0.95rem")};
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.15s ease, background-color 0.15s ease;
+  transition: opacity 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
+  ${reducedMotionReset}
 
   border: 1px solid
     ${({ $variant, theme }) => {
@@ -41,6 +46,9 @@ export const Button = styled.button`
 
   &:hover:not(:disabled) {
     opacity: 0.9;
+  }
+    &:active:not(:disabled) {
+    transform: translateY(1px);
   }
 
   &:disabled {

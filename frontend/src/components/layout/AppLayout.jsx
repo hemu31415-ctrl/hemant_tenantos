@@ -7,6 +7,7 @@ import { ACTIONS, RESOURCES } from "../../utils/permissions.js";
 import { withTenantQuery } from "../../utils/tenantUrl.js";
 import { BrandLogo } from "../common/BrandLogo.jsx";
 import { Badge, Button } from "../common/UI.jsx";
+import { fadeSlideUp, reducedMotionReset } from "../../styles/animations.js";
 
 const Shell = styled.div`
   min-height: 100vh;
@@ -140,6 +141,8 @@ const Content = styled.main`
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
+  animation: ${fadeSlideUp} 0.25s ease-out;
+  ${reducedMotionReset}
 `;
 
 const NAV_ITEMS = [
