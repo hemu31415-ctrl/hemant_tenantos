@@ -6,7 +6,7 @@ import { Badge, Card } from "../components/common/UI.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 import { useTenant } from "../hooks/useTenant.js";
 import { fetchDashboardSummary } from "../services/dashboardService.js";
-
+import { DashboardSkeleton } from "../components/common/Skeleton.jsx";
 const PageHeader = styled.div`
   display: flex;
   justify-content: space-between;
@@ -129,8 +129,8 @@ export function DashboardPage() {
     };
   }, [tenantSlug]);
 
-  if (isLoading) {
-    return <Card>Loading {tenant?.companyName} dashboard...</Card>;
+   if (isLoading) {
+    return <DashboardSkeleton />;
   }
 
   if (error) {

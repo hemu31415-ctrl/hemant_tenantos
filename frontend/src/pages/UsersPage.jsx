@@ -7,7 +7,7 @@ import { useTenant } from "../hooks/useTenant.js";
 import { fetchRoles } from "../services/rbacService.js";
 import { fetchUsers, inviteUser, toggleUserStatus, updateUser } from "../services/userService.js";
 import { ACTIONS, RESOURCES } from "../utils/permissions.js";
-
+import { TableSkeleton } from "../components/common/Skeleton.jsx";
 const HeaderRow = styled.div`
   display: flex;
   justify-content: space-between;
@@ -217,7 +217,7 @@ export function UsersPage() {
     }
   }
 
-  if (isLoading) return <Card>Loading workspace members...</Card>;
+    if (isLoading) return <TableSkeleton rows={5} />;
 
   return (
     <div>
