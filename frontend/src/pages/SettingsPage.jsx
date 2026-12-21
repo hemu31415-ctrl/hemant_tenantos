@@ -5,6 +5,7 @@ import { Badge, Button, Card, ErrorText, FormField, Input, Label } from "../comp
 import { useAuth } from "../hooks/useAuth.js";
 import { useTenant } from "../hooks/useTenant.js";
 import { ACTIONS, RESOURCES } from "../utils/permissions.js";
+import { useToast } from "../hooks/useToast.js";
 
 const TabBar = styled.div`
   display: flex;
@@ -41,6 +42,7 @@ const SuccessBanner = styled.div`
 export function SettingsPage() {
   const { user, updateUserProfile, logout } = useAuth();
   const { tenant, updateTenant } = useTenant();
+    const { showToast } = useToast();
 
   const [activeTab, setActiveTab] = useState("profile");
   const [notice, setNotice] = useState("");
@@ -101,6 +103,7 @@ export function SettingsPage() {
         logoText: logoText.trim().toUpperCase().slice(0, 2),
       });
       setNotice("Organization & white-label theme updated live!");
+            showToast("Branding updated live!", "success");
     } catch (err) {
       setBrandingError(err.message);
     } finally {
