@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import styled from "styled-components";
+import { fadeSlideUp, reducedMotionReset } from "../../styles/animations.js";
 import { Button, Card } from "./UI.jsx";
 
 const Overlay = styled.div`
@@ -17,6 +19,8 @@ const DialogCard = styled(Card)`
   max-width: ${({ $maxWidth }) => $maxWidth || "500px"};
   max-height: 90vh;
   overflow-y: auto;
+  animation: ${fadeSlideUp} 0.18s ease-out;
+  ${reducedMotionReset}
 `;
 
 const DialogHeader = styled.div`
@@ -40,6 +44,19 @@ const DialogActions = styled.div`
 `;
 
 export function Modal({ isOpen, title, onClose, maxWidth, children }) {
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
