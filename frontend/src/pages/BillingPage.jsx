@@ -7,6 +7,7 @@ import { UsageBarChart } from "../components/dashboard/UsageBarChart.jsx";
 import { useTenant } from "../hooks/useTenant.js";
 import { BILLING_PLANS, changeSubscriptionPlan, fetchBillingOverview } from "../services/billingService.js";
 import { ACTIONS, RESOURCES } from "../utils/permissions.js";
+import { downloadCsv } from "../utils/exportCsv.js";
 
 const HeaderRow = styled.div`
   display: flex;
@@ -124,6 +125,13 @@ export function BillingPage() {
   const activePlan = BILLING_PLANS.find((p) => p.id === billing.planId) || BILLING_PLANS[0];
   const remainingQuota = Math.max(activePlan.apiQuotaLimit - billing.apiRequestsUsed, 0);
   const usagePct = Math.round((billing.apiRequestsUsed / activePlan.apiQuotaLimit) * 100);
+    function handleExportInvoices() {
+    downloadCsv(
+      `${tenantSlug}-invoices.csv`,
+      ["Invoice ID", "Date", "Description", "Amount", "Status"],
+      billing.invoices.map((inv) => [inv.id, inv.date, inv.description, inv.amount, inv.status])
+    );
+  }
 
   async function handleConfirmPlanChange() {
     if (!pendingPlan) return;
@@ -216,7 +224,12 @@ export function BillingPage() {
       </PlansGrid>
 
       <Card>
-        <h3 style={{ marginTop: 0 }}>Billing & Invoice History</h3>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", marginBottom: "0.75rem" }}>
+          <h3 style={{ margin: 0 }}>Billing & Invoice History</h3>
+          <Button type="button" $size="sm" $variant="secondary" onClick={handleExportInvoices}>
+            Export CSV
+          </Button>
+        </div>
         <div style={{ overflowX: "auto" }}>
           <Table>
             <thead>

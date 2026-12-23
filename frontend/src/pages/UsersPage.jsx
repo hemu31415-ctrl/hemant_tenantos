@@ -8,6 +8,7 @@ import { fetchRoles } from "../services/rbacService.js";
 import { fetchUsers, inviteUser, toggleUserStatus, updateUser } from "../services/userService.js";
 import { ACTIONS, RESOURCES } from "../utils/permissions.js";
 import { TableSkeleton } from "../components/common/Skeleton.jsx";
+import { downloadCsv } from "../utils/exportCsv.js";
 const HeaderRow = styled.div`
   display: flex;
   justify-content: space-between;
@@ -172,6 +173,14 @@ export function UsersPage() {
     return Object.keys(next).length === 0;
   }
 
+    function handleExportUsers() {
+    downloadCsv(
+      `${tenantSlug}-users.csv`,
+      ["Name", "Email", "Role", "Status", "Joined"],
+      filteredUsers.map((u) => [u.name, u.email, u.role, u.status, u.joinedAt])
+    );
+  }
+
   async function handleSaveUser(event) {
     event.preventDefault();
     setSubmitError("");
@@ -230,6 +239,21 @@ export function UsersPage() {
         <Can resource={RESOURCES.USERS} action={ACTIONS.CREATE}>
           <Button type="button" onClick={openInviteModal}>
             + Invite User
+                    <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
+          <Button
+            type="button"
+            $variant="secondary"
+            disabled={filteredUsers.length === 0}
+            onClick={handleExportUsers}
+          >
+            Export CSV
+          </Button>
+          <Can resource={RESOURCES.USERS} action={ACTIONS.CREATE}>
+            <Button type="button" onClick={openInviteModal}>
+              + Invite User
+            </Button>
+          </Can>
+        </div>
           </Button>
         </Can>
       </HeaderRow>
