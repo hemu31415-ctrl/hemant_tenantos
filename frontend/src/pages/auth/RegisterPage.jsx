@@ -6,7 +6,7 @@ import { useAuth } from "../../hooks/useAuth.js";
 import { useTenant } from "../../hooks/useTenant.js";
 import { withTenantQuery } from "../../utils/tenantUrl.js";
 import { AuthLayout } from "./AuthLayout.jsx";
-
+import { PasswordStrengthMeter } from "../../components/auth/PasswordStrengthMeter.jsx";
 const AlertBox = styled.div`
   background: ${({ theme }) => theme.dangerBg};
   color: ${({ theme }) => theme.danger};
@@ -97,6 +97,7 @@ export function RegisterPage() {
 
         <FormField>
           <Label htmlFor="reg-password">Password</Label>
+                    <PasswordStrengthMeter password={password} />
           <Input
             id="reg-password"
             type="password"
