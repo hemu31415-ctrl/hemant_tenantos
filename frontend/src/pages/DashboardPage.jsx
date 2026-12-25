@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { StatCard } from "../components/dashboard/StatCard.jsx";
 import { UsageBarChart } from "../components/dashboard/UsageBarChart.jsx";
-import { Badge, Card } from "../components/common/UI.jsx";
+
 import { useAuth } from "../hooks/useAuth.js";
 import { useTenant } from "../hooks/useTenant.js";
 import { fetchDashboardSummary } from "../services/dashboardService.js";
 import { DashboardSkeleton } from "../components/common/Skeleton.jsx";
+import { Badge, Button, Card } from "../components/common/UI.jsx";
 const PageHeader = styled.div`
   display: flex;
   justify-content: space-between;
@@ -94,14 +95,18 @@ const ActivityItem = styled.li`
     border-bottom: none;
   }
 `;
-
+const FilterRow = styled.div`
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+`;
 export function DashboardPage() {
   const { tenant, tenantSlug } = useTenant();
   const { user } = useAuth();
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
-
+  const [activityFilter, setActivityFilter] = useState("all");
   useEffect(() => {
     let cancelled = false;
 
@@ -139,6 +144,11 @@ export function DashboardPage() {
 
   const { stats, roleBreakdown, dailyApiUsage, recentActivities, isMock } = data;
   const quotaPct = Math.round((stats.apiRequestsUsed / stats.apiQuotaLimit) * 100);
+    const activityTypes = ["all", ...new Set(recentActivities.map((item) => item.type))];
+  const filteredActivities =
+    activityFilter === "all"
+      ? recentActivities
+      : recentActivities.filter((item) => item.type === activityFilter);
 
   return (
     <div>
@@ -195,10 +205,26 @@ export function DashboardPage() {
         </Card>
       </TwoColGrid>
 
-      <Card>
-        <SectionTitle>Recent Workspace Activity</SectionTitle>
+            <Card>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", marginBottom: "0.85rem" }}>
+          <SectionTitle style={{ margin: 0 }}>Recent Workspace Activity</SectionTitle>
+          <FilterRow>
+            {activityTypes.map((type) => (
+              <Button
+                key={type}
+                type="button"
+                $size="sm"
+                $variant={activityFilter === type ? "primary" : "secondary"}
+                onClick={() => setActivityFilter(type)}
+              >
+                {type === "all" ? "All" : type.toUpperCase()}
+              </Button>
+            ))}
+          </FilterRow>
+        </div>
+
         <ActivityList>
-          {recentActivities.map((item) => (
+          {filteredActivities.map((item) => (
             <ActivityItem key={item.id}>
               <div>
                 <strong>{item.actor}</strong> — {item.action}
