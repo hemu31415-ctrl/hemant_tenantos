@@ -152,7 +152,14 @@ const NAV_ITEMS = [
   { label: "Billing", path: "/billing", resource: RESOURCES.BILLING, action: ACTIONS.READ },
   { label: "Settings", path: "/settings", resource: RESOURCES.SETTINGS, action: ACTIONS.READ },
 ];
-
+function getDevTenantUrl(slug) {
+  const { protocol, hostname, port } = window.location;
+  if (hostname.endsWith(".localhost")) {
+    const portSuffix = port ? `:${port}` : "";
+    return `${protocol}//${slug}.localhost${portSuffix}/dashboard`;
+  }
+  return `?tenant=${slug}`;
+}
 export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { tenant, tenantSlug } = useTenant();
@@ -182,11 +189,11 @@ export function AppLayout() {
 
         <SidebarFooter>
           <div>Workspace: <strong>{tenant?.companyName}</strong></div>
-          {import.meta.env.DEV && (
+                    {import.meta.env.DEV && (
             <div style={{ marginTop: "0.5rem", display: "flex", gap: "0.5rem" }}>
-              <a href="?tenant=company-a">Company A</a>
+              <a href={getDevTenantUrl("company-a")}>Company A</a>
               <span>·</span>
-              <a href="?tenant=company-b">Company B</a>
+              <a href={getDevTenantUrl("company-b")}>Company B</a>
             </div>
           )}
         </SidebarFooter>
