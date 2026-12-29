@@ -9,6 +9,7 @@ import { fetchUsers, inviteUser, toggleUserStatus, updateUser } from "../service
 import { ACTIONS, RESOURCES } from "../utils/permissions.js";
 import { TableSkeleton } from "../components/common/Skeleton.jsx";
 import { downloadCsv } from "../utils/exportCsv.js";
+import { EmptyState } from "../components/common/EmptyState.jsx";
 const HeaderRow = styled.div`
   display: flex;
   justify-content: space-between;
@@ -76,6 +77,11 @@ const ActionCell = styled.div`
 `;
 
 export function UsersPage() {
+    function handleClearFilters() {
+    setSearch("");
+    setRoleFilter("ALL");
+    setStatusFilter("ALL");
+  }
   const { tenantSlug } = useTenant();
   const [users, setUsers] = useState([]);
   const [roles, setRoles] = useState([]);
@@ -294,10 +300,13 @@ export function UsersPage() {
       </FilterBar>
 
       <Card $padding="0.5rem 1rem">
-        {filteredUsers.length === 0 ? (
-          <p style={{ padding: "1.5rem 0", textAlign: "center", color: "var(--color-text-muted)" }}>
-            No users match your current search or filter.
-          </p>
+                {filteredUsers.length === 0 ? (
+          <EmptyState
+            title="No matching members found"
+            description="Try adjusting your search keyword, role, or status filter."
+            actionLabel="Clear Filters"
+            onAction={handleClearFilters}
+          />
         ) : (
           <TableWrapper>
             <Table>
