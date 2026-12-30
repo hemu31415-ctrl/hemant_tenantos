@@ -8,6 +8,7 @@ import { useTenant } from "../hooks/useTenant.js";
 import { BILLING_PLANS, changeSubscriptionPlan, fetchBillingOverview } from "../services/billingService.js";
 import { ACTIONS, RESOURCES } from "../utils/permissions.js";
 import { downloadCsv } from "../utils/exportCsv.js";
+import { useToast } from "../hooks/useToast.js";
 
 const HeaderRow = styled.div`
   display: flex;
@@ -89,6 +90,7 @@ const Table = styled.table`
 
 export function BillingPage() {
   const { tenant, tenantSlug } = useTenant();
+    const { showToast } = useToast();
   const [billing, setBilling] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -140,6 +142,7 @@ export function BillingPage() {
       const updated = await changeSubscriptionPlan(tenantSlug, pendingPlan.id);
       setBilling(updated);
       setPendingPlan(null);
+            showToast(`Switched to ${pendingPlan.name} plan!`, "success");
     } catch (err) {
       setError(err.message);
       setPendingPlan(null);
@@ -276,7 +279,16 @@ export function BillingPage() {
             <div><strong>Amount Paid:</strong> {selectedInvoice.amount}</div>
             <div><strong>Status:</strong> <Badge $tone="success">{selectedInvoice.status}</Badge></div>
           </div>
+          
         )}
+                    <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.5rem", marginTop: "0.75rem" }}>
+              <Button type="button" $size="sm" $variant="secondary" onClick={() => setSelectedInvoice(null)}>
+                Close
+              </Button>
+              <Button type="button" $size="sm" onClick={() => window.print()}>
+                Print Receipt
+              </Button>
+            </div>
       </Modal>
 
       <ConfirmDialog
