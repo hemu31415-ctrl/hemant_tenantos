@@ -9,34 +9,37 @@ function getInitials(name) {
   return (words[0][0] + words[1][0]).toUpperCase();
 }
 
-export function buildTenantTheme(tenant) {
+export function buildTenantTheme(tenant, mode = "light") {
   const primary = tenant?.branding?.primaryColor || tenant?.primaryColor || "#2563eb";
   const secondary = tenant?.branding?.secondaryColor || tenant?.secondaryColor || "#1e40af";
   const companyName = tenant?.companyName || "TenantOS";
   const logoUrl = tenant?.branding?.logoUrl || tenant?.logoUrl || "";
-    const logoText =
+  const logoText =
     tenant?.branding?.logoText ||
     tenant?.logoText ||
     (tenant?.companyName ? getInitials(tenant.companyName) : "TO");
 
+  const isDark = mode === "dark";
+
   return {
+    mode,
     primary,
     secondary,
     companyName,
     logoUrl,
     logoText,
-    bg: "#f8fafc",
-    surface: "#ffffff",
-    surfaceMuted: "#f1f5f9",
-    text: "#0f172a",
-    textMuted: "#64748b",
-    border: "#e2e8f0",
+    bg: isDark ? "#0f172a" : "#f8fafc",
+    surface: isDark ? "#1e293b" : "#ffffff",
+    surfaceMuted: isDark ? "#334155" : "#f1f5f9",
+    text: isDark ? "#f8fafc" : "#0f172a",
+    textMuted: isDark ? "#94a3b8" : "#64748b",
+    border: isDark ? "#334155" : "#e2e8f0",
     success: "#16a34a",
-    successBg: "#dcfce7",
+    successBg: isDark ? "#14532d" : "#dcfce7",
     warning: "#d97706",
-    warningBg: "#fef3c7",
+    warningBg: isDark ? "#78350f" : "#fef3c7",
     danger: "#dc2626",
-    dangerBg: "#fee2e2",
+    dangerBg: isDark ? "#7f1d1d" : "#fee2e2",
     radius: "10px",
   };
 }

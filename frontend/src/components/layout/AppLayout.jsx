@@ -8,6 +8,7 @@ import { withTenantQuery } from "../../utils/tenantUrl.js";
 import { BrandLogo } from "../common/BrandLogo.jsx";
 import { Badge, Button } from "../common/UI.jsx";
 import { fadeSlideUp, reducedMotionReset } from "../../styles/animations.js";
+import { useThemeMode } from "../../hooks/useThemeMode.js";
 
 const Shell = styled.div`
   min-height: 100vh;
@@ -164,6 +165,7 @@ export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { tenant, tenantSlug } = useTenant();
   const { user, logout, can } = useAuth();
+    const { mode, toggleMode } = useThemeMode();
 
   const visibleNavItems = NAV_ITEMS.filter((item) => can(item.resource, item.action));
 
@@ -215,6 +217,15 @@ export function AppLayout() {
           </HeaderLeft>
 
           <HeaderRight>
+                        <Button
+              type="button"
+              $size="sm"
+              $variant="secondary"
+              onClick={toggleMode}
+              aria-label="Toggle color theme"
+            >
+              {mode === "light" ? "Dark Mode" : "Light Mode"}
+            </Button>
             <UserInfo>
               <strong>{user?.name}</strong>
               <span>{user?.email}</span>
