@@ -30,5 +30,17 @@ apiClient.interceptors.request.use((config) => {
   }
   return config;
 });
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      const { tenantSlug } = resolveTenantContext();
+      if (tenantSlug) {
+        localStorage.removeItem(getSessionStorageKey(tenantSlug));
+      }
+    }
+    return Promise.reject(error);
+  }
+);
 
 export default apiClient;
